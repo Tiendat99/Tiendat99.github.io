@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tiendat99 — Systems Software for Windows &amp; Android</title>
+  <meta name="description" content="Open-source systems utilities, low-latency game streaming, AI session remotes, and standalone Android tooling built in Rust (GPUI / Win32) and Kotlin (Jetpack Compose) by Tiendat99." />
+  <meta name="theme-color" content="#0c0d0f" />
+  <meta property="og:title" content="Tiendat99 — Systems Software for Windows &amp; Android" />
+  <meta property="og:description" content="Five zero-dependency, cryptographically verified open-source tools built in Rust &amp; Kotlin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tiendat99.github.io/" />
+  <meta property="og:image" content="https://tiendat99.github.io/assets/shots/warpstation-banner.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0d0f'/%3E%3Crect x='5' y='5' width='22' height='22' rx='3' fill='none' stroke='%23e06c38' stroke-width='2'/%3E%3Crect x='11' y='11' width='10' height='10' rx='1.5' fill='%23e06c38'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Tiendat99 home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">TIENDAT99</span>
+        <span class="brand-slash" aria-hidden="true">/</span>
+        <span class="brand-sub" data-i18n="header.sub">SYSTEMS</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#matrix" data-i18n="nav.matrix">Architecture</a>
+        <a href="#releases" data-i18n="nav.releases">Releases</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="en" id="lang-en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi" id="lang-vi" aria-pressed="false">VI</button>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Tiendat99" target="_blank" rel="noopener noreferrer" id="header-github-link">
+          <span>GitHub</span>
+          <span class="arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <p class="eyebrow" data-i18n="hero.eyebrow">TIENDAT99 &middot; OPEN SOURCE CATALOG</p>
+          <h1 class="hero-title" data-i18n="hero.title">Precision software for Windows &amp; Android.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Zero-dependency desktop hosts, low-latency game streaming, encrypted backups, and standalone Android utilities &mdash; engineered in Rust (GPUI / Win32) and Kotlin (Jetpack Compose) with verified GitHub Releases.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects" id="cta-explore">
+              <span data-i18n="hero.ctaPrimary">Explore Projects</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+            <a class="btn btn-secondary" href="#releases" id="cta-releases">
+              <span data-i18n="hero.ctaSecondary">Latest Releases</span>
+            </a>
+            <a class="hero-inline-link" href="https://github.com/Tiendat99?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.ctaRepo">View all on GitHub</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Precision Spec Strip (not dashboard cards) -->
+        <dl class="spec-strip" id="spec-strip" aria-label="Catalog metrics">
+          <div class="spec-cell">
+            <dt data-i18n="metrics.repos">Shipped Projects</dt>
+            <dd class="mono" id="metric-repos">05</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="metrics.releases">Active Releases</dt>
+            <dd class="mono" id="metric-releases">05 / 05</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="metrics.footprint">Smallest Host / APK</dt>
+            <dd class="mono" id="metric-footprint">5.4 MB / 2.4 MB</dd>
+          </div>
+          <div class="spec-cell">
+            <dt data-i18n="metrics.updated">Last Push</dt>
+            <dd class="mono" id="metric-updated">Dec 25, 2026</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Projects Showcase -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">01 &mdash; <span data-i18n="projects.index">SELECTED WORK</span></p>
+            <h2 class="section-title" data-i18n="projects.title">Five shipped systems</h2>
+          </div>
+
+          <div class="sync-status" id="sync-status" aria-live="polite">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span class="mono" id="sync-text">Snapshot &middot; Dec 25, 2026</span>
+            <button type="button" class="sync-refresh" id="refresh-api" title="Refresh from GitHub API" aria-label="Refresh from GitHub API">&#8635;</button>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="toolbar">
+          <div class="filter-group" role="tablist" aria-label="Filter projects by platform">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all" id="filter-all">
+              <span data-i18n="filter.all">All</span>
+              <span class="count mono" data-count="all">5</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="dual" id="filter-dual">
+              <span data-i18n="filter.dual">Dual-Platform</span>
+              <span class="count mono" data-count="dual">2</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="windows" id="filter-windows">
+              <span data-i18n="filter.windows">Rust &middot; Windows</span>
+              <span class="count mono" data-count="windows">2</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="android" id="filter-android">
+              <span data-i18n="filter.android">Kotlin &middot; Android</span>
+              <span class="count mono" data-count="android">1</span>
+            </button>
+          </div>
+
+          <label class="sort-control" for="sort-select">
+            <span data-i18n="sort.label">Sort</span>
+            <select id="sort-select" class="mono">
+              <option value="featured" data-i18n="sort.featured">Featured</option>
+              <option value="recent" data-i18n="sort.recent">Most recent</option>
+              <option value="smallest" data-i18n="sort.smallest">Smallest binary</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Flagship Dual-Platform Row -->
+        <div class="projects-featured" id="projects-featured"></div>
+
+        <!-- Secondary Precision Grid -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Engineering Comparison Matrix -->
+    <section class="section section-alt" id="matrix">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">02 &mdash; <span data-i18n="matrix.index">ENGINEERING MATRIX</span></p>
+            <h2 class="section-title" data-i18n="matrix.title">Shared standards across every repo</h2>
+          </div>
+          <p class="section-note" data-i18n="matrix.note">
+            Portable binaries, explicit cryptographic verification, and zero mandatory background runtimes.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table" id="matrix-table">
+            <thead>
+              <tr>
+                <th data-i18n="matrix.colProject">Project</th>
+                <th data-i18n="matrix.colStack">Stack</th>
+                <th data-i18n="matrix.colUi">UI Engine</th>
+                <th data-i18n="matrix.colSecurity">Security / Integrity</th>
+                <th data-i18n="matrix.colPackaging">Packaging</th>
+                <th class="num" data-i18n="matrix.colSize">Primary Size</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="principles-row">
+          <article class="principle">
+            <span class="principle-num mono">P1</span>
+            <h3 data-i18n="principles.p1Title">Portable &amp; zero-runtime</h3>
+            <p data-i18n="principles.p1Desc">Windows tools ship as standalone ZIP bundles built with Rust + GPUI or static CRT &mdash; no WebView2, no Electron, no installers.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num mono">P2</span>
+            <h3 data-i18n="principles.p2Title">Fail-closed integrity</h3>
+            <p data-i18n="principles.p2Desc">Every release pairs with SHA-256 checksums, Ed25519 or signing-cert verification, and atomic in-place binary swaps that preserve state.</p>
+          </article>
+          <article class="principle">
+            <span class="principle-num mono">P3</span>
+            <h3 data-i18n="principles.p3Title">Reversible by default</h3>
+            <p data-i18n="principles.p3Desc">Pre-restore backups, 11-type Android snapshot rollback, guardian crash recovery, and dry-run previews before mutating system state.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release Ledger -->
+    <section class="section" id="releases">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index mono">03 &mdash; <span data-i18n="releases.index">RELEASE LEDGER</span></p>
+            <h2 class="section-title" data-i18n="releases.title">Latest verified builds</h2>
+          </div>
+          <p class="section-note" data-i18n="releases.note">
+            Direct GitHub Releases downloads. Version tags, sizes, and counts refresh automatically from the GitHub API.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table" id="releases-table">
+            <thead>
+              <tr>
+                <th data-i18n="releases.colRepo">Repository</th>
+                <th data-i18n="releases.colTag">Tag</th>
+                <th data-i18n="releases.colDate">Released</th>
+                <th data-i18n="releases.colAssets">Direct Downloads</th>
+                <th data-i18n="releases.colVerify">Checksums</th>
+                <th class="num" data-i18n="releases.colLicense">License</th>
+              </tr>
+            </thead>
+            <tbody id="releases-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="mono footer-copy">Tiendat99 &copy; 2026 &middot; <span data-i18n="footer.built">Static zero-build showcase powered by GitHub Releases API</span></span>
+      </div>
+      <div class="footer-links mono">
+        <a href="https://github.com/Tiendat99" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+        <a href="https://github.com/Tiendat99/Tiendat99.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">Source &#8599;</a>
+        <a href="#top" data-i18n="footer.top">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case-Study / Spec Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+    <aside class="drawer" id="spec-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div class="drawer-head-left">
+          <span class="mono drawer-kicker" id="drawer-kicker">PROJECT SPEC</span>
+          <h2 id="drawer-title" class="drawer-title">Project</h2>
+        </div>
+        <div class="drawer-head-actions">
+          <button type="button" class="icon-btn" id="drawer-prev" aria-label="Previous project" title="Previous (&#8592;)">&#8592;</button>
+          <button type="button" class="icon-btn" id="drawer-next" aria-label="Next project" title="Next (&#8594;)">&#8594;</button>
+          <button type="button" class="icon-btn" id="drawer-close" aria-label="Close drawer" title="Close (Esc)">&#10005;</button>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
